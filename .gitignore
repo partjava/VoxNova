@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Virtual env
+venv/
+env/
+.venv/
+
+# Upload & Audio (runtime files)
+static/uploads/*
+static/audio/*
+!static/uploads/.gitkeep
+!static/audio/.gitkeep
+
+# OS
+Thumbs.db
+.DS_Store

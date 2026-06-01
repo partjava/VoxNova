@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VoxNova - 多模态情感化语音交互系统">
+    <meta name="theme-color" content="#6366f1">
+    <title>VoxNova | 智能语音交互系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">VoxNova</div>
+            <div class="status-indicator" id="status">系统就绪</div>
+        </header>
+
+        <main>
+            <div class="visualizer-container">
+                <canvas id="waveform"></canvas>
+                <div class="controls-wrapper">
+                    <div class="mic-button" id="micBtn" title="点击开始语音录制">
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                            <path
+                                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                    </div>
+                    <div class="upload-trigger" id="uploadBtn" title="上传语音文件进行分析">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                </div>
+                <input type="file" id="fileInput" accept="audio/*" style="display: none;">
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-history" id="chatHistory">
+                    <div class="message system">
+                        你好！我是 VoxNova。点击麦克风图标，开始跟我聊天吧。
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 VoxNova 智能语音</p>
+        </footer>
+    </div>
+
+    <!-- 宏观分析弹窗 (Macro Analysis Interface) -->
+    <div id="macroModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>声学宏观分析报告 (Signal Macro Report)</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="macro-grid">
+                    <div class="macro-chart-box">
+                        <h4>时域波形与基频调性 (Waveform & F0)</h4>
+                        <canvas id="chart-f0"></canvas>
+                    </div>
+                    <div class="macro-chart-box">
+                        <h4>谱特征动态 (Centroid & ZCR)</h4>
+                        <canvas id="chart-spectral"></canvas>
+                    </div>
+                    <div class="macro-chart-box">
+                        <h4>能量包络 (RMS Energy)</h4>
+                        <canvas id="chart-rms"></canvas>
+                    </div>
+                    <div class="macro-chart-box">
+                        <h4>高维时频谱能量分布 (Spectrogram)</h4>
+                        <canvas id="chart-spectrogram"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="ttsAudio" hidden></audio>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
